@@ -52,14 +52,7 @@ grep <trace_id> checkout.log payment.log
 You can also start payment with a delay using the env var: `PAYMENT_DELAY_SECONDS=5 python payment_service.py`.
 
 ## Architecture
-
-```mermaid
-flowchart LR
-    C["Client<br/>send_orders.py"] -->|"POST /checkout"| K["Checkout Service<br/>:8000"]
-    K -->|"POST /pay<br/>X-Trace-Id header<br/>2s timeout"| P["Payment Service<br/>:8001"]
-    K --> KL["checkout.log<br/>GET /metrics"]
-    P --> PL["payment.log<br/>GET /metrics"]
-```
+<img width="1800" height="540" alt="architecture (3)" src="https://github.com/user-attachments/assets/aafee1ae-f005-4184-b83c-0473ce34c5ac" />
 
 Checkout makes a short trace ID (or uses the one it gets) and sends it to payment in the `X-Trace-Id` header. Both services put that trace ID in every log line.
 
